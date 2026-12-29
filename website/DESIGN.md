@@ -15,21 +15,22 @@ The page extends the founders' black-and-warm-white cover identity. The radial m
 - Ink: `#090909`
 - Warm paper: `#F7F2E8`
 - Paper white: `#FFFDF8`
-- Amber: `#E5A83B`
-- Body ink: `#403D36`
+- Amber: `#E5A83B` (`#5D3D0B` for AA text on light surfaces)
+- Muted olive detail: `#5D6354` (used inside illustrative concept specimens)
+- Body ink: `#3C3932`
 - Display: locally hosted Fraunces
 - Text: locally hosted DM Sans
-- Layout: one responsive static page; flat color, aligned edges, thin rules, no gradients or decorative shadow.
+- Layout: six cohesive responsive static pages (`index.html`, `services.html`, `work.html`, `process.html`, `pricing.html`, `contact.html`); flat color, aligned edges, thin rules, no gradients or decorative shadow.
 
-The page is type- and diagram-led because no approved founder, client or project photography was supplied. It does not present stock imagery as Verve work. The single growth-path diagram uses real offer names and rates from the founders' deck.
+The home page uses a clickable four-frame proof-print contact sheet linking to each service discipline, and `work.html` uses three original inline SVG specimens explicitly marked "Concept study · Not client work." No stock photography or invented client proof is used.
 
 ## Interaction
 
-- Navigation remains visible and wraps to a second row on narrow screens.
-- FAQ uses native `details` disclosures.
-- The hero has one entrance motion; links and buttons respond on hover and press.
-- Reduced-motion preferences remove authored motion and smooth scrolling.
+- Compact sticky 3-zone header with active-page state (`aria-current="page"`) and a progressive-enhancement mobile menu toggle (`aria-expanded`, Escape to close, links remain visible if JS fails).
+- FAQ on `pricing.html` uses native `details` disclosures.
+- `contact.html` keeps `hello@verveco.example` unmistakably marked as an inactive placeholder and includes a client-side copyable inquiry-notes helper (never sends data to a server).
+- Subtle hero contact-sheet entrance and hover tilt are disabled automatically under `prefers-reduced-motion: reduce`.
 
 ## Build path
 
-The requested comp-first path could not be completed because Figma image-generation credits were unavailable. This page is the code-led build for the approved Growth Ladder structure; the saved project default remains unchanged.
+Static HTML, CSS, and lightweight vanilla JavaScript inside `website/`, served by the lightweight Express wrapper `server.js` on port 3000 with clean extensionless routes and proper 404 handling for missing files.

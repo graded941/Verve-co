@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-KE" data-type="service" data-radius="sharp" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan a Project | Verve&amp;Co Nakuru</title>
+  <meta name="description" content="Prepare your Verve&amp;Co project inquiry notes locally. Contact placeholder notice included until a live monitored address is confirmed.">
+  <meta name="page-type" content="service">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Plan a Project | Verve&amp;Co Nakuru">
+  <meta property="og:description" content="Draft a clear project brief locally to confirm current scope, pricing, and availability with Verve&amp;Co.">
+  <meta property="og:image" content="assets/brand/verve-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/brand/verve-logo.png">
+  <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Verve&amp;Co home">
+        <img src="assets/brand/verve-logo.png" alt="" width="36" height="36">
+        <span>Verve<span class="brand-amp">&amp;</span>Co</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+        hidden
+      >
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <a class="nav-home-mobile" href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Concept work</a>
+        <a href="process.html">Process</a>
+        <a href="pricing.html">Pricing</a>
+        <a class="nav-cta-mobile" href="contact.html" aria-current="page">Plan a project</a>
+      </nav>
+
+      <a class="button button--gold header-action" href="contact.html">Plan a project</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--dark" aria-labelledby="contact-page-title">
+      <div class="wrap page-hero-layout">
+        <div>
+          <p class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Plan a project</span></p>
+          <h1 id="contact-page-title">Start with the next clear step.</h1>
+        </div>
+        <p class="page-hero-lede">Outline what your business needs, confirm current scope and KES pricing, and choose whether the Launch Pack, monthly support, or a Scoping Blueprint fits.</p>
+      </div>
+    </section>
+
+    <section class="closing" id="contact" aria-labelledby="brief-title">
+      <div class="wrap closing-layout">
+        <div class="closing-copy">
+          <div class="contact-notice" role="note" aria-label="Contact setup notice">
+            <strong>Direct contact address not yet live</strong>
+            <p>This preview site still holds the placeholder address <code class="placeholder-addr">hello@verveco.example</code>. It is <strong>not</strong> an active inbox and does not receive messages.</p>
+            <p class="owner-note">Owner action before launch: replace the placeholder across the site with a monitored email address or WhatsApp Business link before publishing.</p>
+          </div>
+
+          <ul class="checklist" aria-label="Helpful details to have ready">
+            <li>
+              <strong>What you want customers to do</strong>
+              Visit your shop or clinic, call, message on WhatsApp, or book a service.
+            </li>
+            <li>
+              <strong>What already exists</strong>
+              Any current logo files, social accounts, domain name, or photos you already own.
+            </li>
+            <li>
+              <strong>For custom software inquiries</strong>
+              The specific workflow problem, who uses the tool, and any spreadsheets currently tracking the work.
+            </li>
+          </ul>
+        </div>
+
+        <div class="brief-panel">
+          <h2 id="brief-title">Prepare your inquiry notes</h2>
+          <p class="brief-sub">Draft a quick summary locally in your browser to copy and share once the founders’ live contact is confirmed. Nothing is submitted or stored.</p>
+
+          <form class="brief-form" id="brief-form" novalidate>
+            <fieldset class="brief-field">
+              <legend>Which starting step fits best?</legend>
+              <div class="radio-row">
+                <label class="choice">
+                  <input type="radio" name="stage" value="Digital Launch Pack (confirm current scope &amp; KES rate)" checked>
+                  <span>Launch Pack</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="stage" value="Monthly support (confirm deliverables &amp; KES rate)">
+                  <span>Monthly support</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="stage" value="Scoping Blueprint for custom software">
+                  <span>Software blueprint</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="stage" value="Not sure yet — help me choose a starting point">
+                  <span>Not sure yet</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="brief-field">
+              <label for="brief-business">Business type and location</label>
+              <input id="brief-business" name="business" type="text" placeholder="e.g. Clinic in Nakuru CBD, agrovet, boutique hotel" autocomplete="organization">
+            </div>
+
+            <div class="brief-field">
+              <label for="brief-need">What do you need help with?</label>
+              <textarea id="brief-need" name="need" rows="4" placeholder="Briefly describe what you want to launch, update, or scope."></textarea>
+            </div>
+
+            <div class="brief-actions">
+              <button class="button button--gold" type="button" id="copy-brief">Copy project notes</button>
+              <span class="brief-status" id="brief-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <label class="brief-preview-label" for="brief-output">Preview of notes to copy</label>
+            <textarea class="brief-output" id="brief-output" rows="5" readonly aria-label="Generated project notes preview"></textarea>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand--footer" href="index.html" aria-label="Verve&amp;Co home">
+        <img src="assets/brand/verve-logo.png" alt="" width="28" height="28">
+        <span>Verve<span class="brand-amp">&amp;</span>Co</span>
+      </a>
+      <p class="footer-meta">Nakuru, Kenya <span aria-hidden="true">·</span> © 2026 Verve&amp;Co <span aria-hidden="true">·</span> Contact placeholder pending launch</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="services.html">Services</a>
+        <a href="work.html">Concept work</a>
+        <a href="process.html">Process</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

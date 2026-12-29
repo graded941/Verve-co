@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -14,14 +15,23 @@ app.use(
   express.static(staticDir, {
     dotfiles: "deny",
     index: "index.html",
+    extensions: ["html"],
   })
 );
 
 app.use((req, res) => {
   if (req.method === "GET" || req.method === "HEAD") {
-    return res.sendFile(path.join(staticDir, "index.html"));
+    const requested = req.path === "/" ? "index.html" : `${req.path.replace(/^\/+|\/+$/g, "")}.html`;
+    const candidate = path.resolve(staticDir, requested);
+    if (
+      candidate.startsWith(staticDir + path.sep) &&
+      fs.existsSync(candidate) &&
+      fs.statSync(candidate).isFile()
+    ) {
+      return res.sendFile(candidate);
+    }
   }
-  return res.status(404).end();
+  return res.status(404).type("text/plain").send("Not found");
 });
 
 app.listen(port, host, () => {
