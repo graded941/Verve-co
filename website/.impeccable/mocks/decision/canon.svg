@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Verve agency homepage, category-standard direction</title>
+  <desc id="desc">A polished agency landing page with a direct offer, a service overview, and a clear project inquiry action.</desc>
+  <rect width="1440" height="900" fill="#fff"/>
+  <text x="74" y="66" fill="#151515" font-family="Arial,sans-serif" font-size="30" font-weight="700">verve</text>
+  <text x="786" y="61" fill="#343434" font-family="Arial,sans-serif" font-size="15">Services</text>
+  <text x="888" y="61" fill="#343434" font-family="Arial,sans-serif" font-size="15">Work</text>
+  <text x="970" y="61" fill="#343434" font-family="Arial,sans-serif" font-size="15">About</text>
+  <text x="1060" y="61" fill="#343434" font-family="Arial,sans-serif" font-size="15">Contact</text>
+  <rect x="1150" y="29" width="223" height="48" rx="24" fill="#395c4b"/>
+  <text x="1184" y="59" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700">Plan a project ↗</text>
+  <path d="M64 100H1376" stroke="#e8e8e4" stroke-width="1"/>
+  <text x="75" y="179" fill="#395c4b" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">BRAND, CONTENT & DIGITAL</text>
+  <text x="70" y="278" fill="#151515" font-family="Arial,sans-serif" font-size="63" font-weight="700">A creative partner</text>
+  <text x="70" y="350" fill="#151515" font-family="Arial,sans-serif" font-size="63" font-weight="700">for your next move.</text>
+  <text x="75" y="419" fill="#555" font-family="Arial,sans-serif" font-size="20">Social content, brand identity, websites and software</text>
+  <text x="75" y="449" fill="#555" font-family="Arial,sans-serif" font-size="20">for founder-led startups and small businesses.</text>
+  <rect x="75" y="500" width="206" height="56" rx="28" fill="#395c4b"/>
+  <text x="107" y="535" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">Plan a project</text>
+  <rect x="814" y="144" width="545" height="431" fill="#e9eee9"/>
+  <rect x="852" y="182" width="469" height="355" fill="#c4d0c4"/>
+  <path d="M890 462 1022 302l95 108 76-86 90 110H890Z" fill="#395c4b"/>
+  <circle cx="1203" cy="264" r="35" fill="#d6a76a"/>
+  <text x="75" y="672" fill="#151515" font-family="Arial,sans-serif" font-size="34" font-weight="700">One team, four ways to help.</text>
+  <path d="M75 720H1360" stroke="#d8d8d4" stroke-width="1"/>
+  <text x="75" y="768" fill="#151515" font-family="Arial,sans-serif" font-size="18" font-weight="700">Social content</text>
+  <text x="386" y="768" fill="#151515" font-family="Arial,sans-serif" font-size="18" font-weight="700">Brand building</text>
+  <text x="725" y="768" fill="#151515" font-family="Arial,sans-serif" font-size="18" font-weight="700">Websites</text>
+  <text x="1018" y="768" fill="#151515" font-family="Arial,sans-serif" font-size="18" font-weight="700">Software</text>
+  <path d="M75 793H1360" stroke="#d8d8d4" stroke-width="1"/>
+  <text x="75" y="850" fill="#6b6b66" font-family="Arial,sans-serif" font-size="14">VERVE  /  CREATIVE AGENCY</text>
+</svg>

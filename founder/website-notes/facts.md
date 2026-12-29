@@ -1,0 +1,8 @@
+- 2026-12-29 | landing-page | Agency name: Verve&Co. Brand mark and wordmark are in `C:\Users\Administrator\founder\Verve_Founders_Session.pptx`.
+- 2026-12-29 | landing-page | Based in Nakuru, Kenya. First target sector is clinics; agrovet and hardware shops and boutique hotels are also targets.
+- 2026-12-29 | landing-page | Founders and roles: Aryn handles poster design and marketing/creatives; Keith handles video editing, photography, and operations; Erastus handles web and app building, technical leadership, and contacts.
+- 2026-12-29 | landing-page | Planned 14-Day Digital Launch Pack: KES 35,000 standard, KES 22,000 for the first two founding pilots; 50% deposit; client pays the domain.
+- 2026-12-29 | landing-page | Pack includes brand refresh, mobile website, Google Business Profile, WhatsApp Business catalogue, eight posters, four short videos, one 45-minute on-site shoot, and two revision rounds per video.
+- 2026-12-29 | landing-page | Monthly plans in the deck: Content and Visibility KES 20,000; Brand, Web and Video KES 38,000; Growth and Software Pod KES 75,000. Scoping Blueprint KES 10,000, credited if built; custom software KES 120,000 to 350,000+ with 40/30/30 payments.
+- 2026-12-29 | landing-page | Clients own their domain, code, brand files, and data. No portfolio or customer proof was supplied.
+- 2026-12-29 | landing-page | Website delivery: static HTML/CSS in `agency-site`. User selected comp-first.

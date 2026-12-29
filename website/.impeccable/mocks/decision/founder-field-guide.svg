@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Verve agency homepage, founder field guide direction</title>
+  <desc id="desc">A practical editorial guide for founders, with clear services, project steps, and a project inquiry action.</desc>
+  <rect width="1440" height="900" fill="#efe8d8"/>
+  <rect x="0" y="0" width="1440" height="115" fill="#193a34"/>
+  <text x="72" y="72" fill="#efe8d8" font-family="Georgia,serif" font-size="38" font-weight="700">verve</text>
+  <text x="760" y="68" fill="#efe8d8" font-family="Arial,sans-serif" font-size="15">The guide</text>
+  <text x="870" y="68" fill="#efe8d8" font-family="Arial,sans-serif" font-size="15">Services</text>
+  <text x="982" y="68" fill="#efe8d8" font-family="Arial,sans-serif" font-size="15">Contact</text>
+  <rect x="1150" y="33" width="220" height="48" rx="24" fill="#d85c3a"/>
+  <text x="1186" y="63" fill="#fff9ed" font-family="Arial,sans-serif" font-size="15" font-weight="700">Plan a project ↗</text>
+  <path d="M716 151v653" stroke="#d7c7a4" stroke-width="2"/>
+  <text x="82" y="190" fill="#d85c3a" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">A WORKING GUIDE FOR SMALL TEAMS</text>
+  <text x="78" y="300" fill="#193a34" font-family="Georgia,serif" font-size="68" font-weight="700">Build a brand</text>
+  <text x="78" y="377" fill="#193a34" font-family="Georgia,serif" font-size="68" font-weight="700">that travels</text>
+  <text x="78" y="454" fill="#193a34" font-family="Georgia,serif" font-size="68" font-weight="700">with you.</text>
+  <text x="82" y="513" fill="#4f5548" font-family="Arial,sans-serif" font-size="19">One agency for the story, the visibility,</text>
+  <text x="82" y="543" fill="#4f5548" font-family="Arial,sans-serif" font-size="19">and the digital tools behind your business.</text>
+  <rect x="82" y="588" width="209" height="58" rx="29" fill="#193a34"/>
+  <text x="112" y="624" fill="#efe8d8" font-family="Arial,sans-serif" font-size="16" font-weight="700">Plan a project</text>
+  <text x="82" y="699" fill="#193a34" font-family="Arial,sans-serif" font-size="15">Social content  /  Brand  /  Website  /  Software</text>
+  <rect x="765" y="151" width="595" height="653" fill="#f7f2e7"/>
+  <path d="M765 222H1360M765 405H1360M765 588H1360" stroke="#d7c7a4" stroke-width="1"/>
+  <rect x="794" y="178" width="74" height="29" rx="14" fill="#193a34"/>
+  <text x="814" y="198" fill="#efe8d8" font-family="Arial,sans-serif" font-size="13" font-weight="700">01</text>
+  <text x="895" y="198" fill="#193a34" font-family="Georgia,serif" font-size="27" font-weight="700">Find your voice</text>
+  <text x="895" y="255" fill="#56584d" font-family="Arial,sans-serif" font-size="16">Brand strategy and identity, built around what makes</text>
+  <text x="895" y="279" fill="#56584d" font-family="Arial,sans-serif" font-size="16">your business yours.</text>
+  <rect x="794" y="361" width="74" height="29" rx="14" fill="#d85c3a"/>
+  <text x="814" y="381" fill="#fff9ed" font-family="Arial,sans-serif" font-size="13" font-weight="700">02</text>
+  <text x="895" y="381" fill="#193a34" font-family="Georgia,serif" font-size="27" font-weight="700">Show up with purpose</text>
+  <text x="895" y="438" fill="#56584d" font-family="Arial,sans-serif" font-size="16">Social posters and video made to carry a consistent</text>
+  <text x="895" y="462" fill="#56584d" font-family="Arial,sans-serif" font-size="16">message across the places your audience finds you.</text>
+  <rect x="794" y="544" width="74" height="29" rx="14" fill="#d7c7a4"/>
+  <text x="814" y="564" fill="#193a34" font-family="Arial,sans-serif" font-size="13" font-weight="700">03</text>
+  <text x="895" y="564" fill="#193a34" font-family="Georgia,serif" font-size="27" font-weight="700">Make it work online</text>
+  <text x="895" y="621" fill="#56584d" font-family="Arial,sans-serif" font-size="16">Websites and software that help your business do</text>
+  <text x="895" y="645" fill="#56584d" font-family="Arial,sans-serif" font-size="16">the next useful thing.</text>
+  <text x="794" y="743" fill="#193a34" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">A FIELD GUIDE, NOT A ONE-SIZE-FITS-ALL PACKAGE</text>
+  <path d="M794 764h536" stroke="#193a34" stroke-width="2"/>
+</svg>

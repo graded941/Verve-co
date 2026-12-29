@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Verve agency homepage, contact sheet direction</title>
+  <desc id="desc">An editorial agency homepage laid out like a photographic contact sheet, with a clear service offer and project inquiry action.</desc>
+  <rect width="1440" height="900" fill="#f1eee5"/>
+  <path d="M52 97H1388" stroke="#181818" stroke-width="2"/>
+  <text x="66" y="70" fill="#181818" font-family="Georgia,serif" font-size="38" font-weight="700">verve</text>
+  <text x="779" y="63" fill="#181818" font-family="Arial,sans-serif" font-size="15">Services</text>
+  <text x="882" y="63" fill="#181818" font-family="Arial,sans-serif" font-size="15">Approach</text>
+  <text x="1000" y="63" fill="#181818" font-family="Arial,sans-serif" font-size="15">Contact</text>
+  <rect x="1154" y="33" width="221" height="48" rx="24" fill="#d14a32"/>
+  <text x="1190" y="63" fill="#fffaf1" font-family="Arial,sans-serif" font-size="15" font-weight="700">Plan a project ↗</text>
+  <text x="76" y="171" fill="#d14a32" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">FOUR CONNECTED SERVICES</text>
+  <text x="70" y="267" fill="#181818" font-family="Georgia,serif" font-size="68" font-weight="700">A creative agency</text>
+  <text x="70" y="344" fill="#181818" font-family="Georgia,serif" font-size="68" font-weight="700">for founders</text>
+  <text x="70" y="421" fill="#181818" font-family="Georgia,serif" font-size="68" font-weight="700">building brands.</text>
+  <text x="75" y="483" fill="#373832" font-family="Arial,sans-serif" font-size="20">Social content, identity, websites and software,</text>
+  <text x="75" y="514" fill="#373832" font-family="Arial,sans-serif" font-size="20">built to feel connected.</text>
+  <rect x="75" y="560" width="205" height="58" rx="29" fill="#181818"/>
+  <text x="105" y="596" fill="#f1eee5" font-family="Arial,sans-serif" font-size="16" font-weight="700">Plan a project</text>
+  <path d="M248 590h17m-6-7 7 7-7 7" fill="none" stroke="#f1eee5" stroke-width="2"/>
+  <text x="75" y="662" fill="#181818" font-family="Arial,sans-serif" font-size="15">Social content  ·  Brand  ·  Website  ·  Software</text>
+  <path d="M75 690H545" stroke="#bcb8ae" stroke-width="1"/>
+  <text x="75" y="724" fill="#66665d" font-family="Arial,sans-serif" font-size="14">For founder-led startups and small businesses.</text>
+  <rect x="644" y="132" width="730" height="688" fill="#e5e0d4" stroke="#181818" stroke-width="2"/>
+  <path d="M644 166h-18v-18m730 18h18v-18m-730 652h-18v18m730-18h18v18" fill="none" stroke="#181818" stroke-width="2"/>
+  <text x="670" y="160" fill="#55554e" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">VERVE / SERVICE INDEX / 01—04</text>
+  <rect x="670" y="186" width="423" height="324" fill="#d14a32"/>
+  <text x="697" y="222" fill="#f1eee5" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">01 / SOCIAL CONTENT</text>
+  <text x="700" y="346" fill="#f1eee5" font-family="Georgia,serif" font-size="52" font-weight="700">Make the</text>
+  <text x="700" y="401" fill="#f1eee5" font-family="Georgia,serif" font-size="52" font-weight="700">next post</text>
+  <text x="700" y="456" fill="#f1eee5" font-family="Georgia,serif" font-size="52" font-weight="700">count.</text>
+  <rect x="1110" y="186" width="238" height="324" fill="#9aa287"/>
+  <text x="1128" y="222" fill="#181818" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">02 / BRAND</text>
+  <circle cx="1228" cy="337" r="75" fill="#f1eee5"/>
+  <path d="M1188 356c20-49 58-53 83-2" fill="none" stroke="#d14a32" stroke-width="11" stroke-linecap="round"/>
+  <text x="1128" y="470" fill="#181818" font-family="Georgia,serif" font-size="28" font-weight="700">A clear point</text>
+  <text x="1128" y="501" fill="#181818" font-family="Georgia,serif" font-size="28" font-weight="700">of view.</text>
+  <rect x="670" y="530" width="303" height="260" fill="#d8d4c8"/>
+  <text x="694" y="566" fill="#55554e" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">03 / WEBSITE</text>
+  <rect x="697" y="592" width="249" height="161" fill="#f1eee5"/>
+  <path d="M697 622h249M718 610h15m8 0h15m8 0h15" stroke="#181818" stroke-width="2"/>
+  <text x="717" y="674" fill="#181818" font-family="Georgia,serif" font-size="24" font-weight="700">A stronger</text>
+  <text x="717" y="703" fill="#181818" font-family="Georgia,serif" font-size="24" font-weight="700">first screen.</text>
+  <rect x="990" y="530" width="358" height="260" fill="#181818"/>
+  <text x="1014" y="566" fill="#e0ad69" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">04 / SOFTWARE</text>
+  <path d="M1016 603h307M1016 636h237M1016 669h275M1016 702h186" stroke="#9aa287" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="1022" cy="753" r="5" fill="#d14a32"/>
+  <circle cx="1041" cy="753" r="5" fill="#d4b15c"/>
+  <circle cx="1060" cy="753" r="5" fill="#9aa287"/>
+  <text x="1278" y="804" fill="#55554e" font-family="Arial,sans-serif" font-size="11">01 / 04</text>
+</svg>
