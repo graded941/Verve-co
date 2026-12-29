@@ -1,0 +1,4 @@
+# Verve&Co robots.txt
+# OWNER ACTION BEFORE LAUNCH: Add "Sitemap: https://YOUR-DOMAIN/sitemap.xml" once a public domain is confirmed.
+User-agent: *
+Allow: /

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML and CSS in a new `agency-site` folder.
+Six static HTML pages under `website/` (`index.html`, `services.html`, `work.html`, `process.html`, `pricing.html`, `contact.html`) with shared `website/styles.css`, `website/script.js`, and local assets, served by the root Express wrapper `server.js` on port 3000.
 
 ## Users
 

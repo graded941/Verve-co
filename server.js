@@ -5,6 +5,7 @@ import express from "express";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const staticDir = path.join(__dirname, "website");
+const notFoundPage = path.join(staticDir, "404.html");
 const port = Number(process.env.PORT) || 3000;
 const host = "0.0.0.0";
 
@@ -21,14 +22,19 @@ app.use(
 
 app.use((req, res) => {
   if (req.method === "GET" || req.method === "HEAD") {
-    const requested = req.path === "/" ? "index.html" : `${req.path.replace(/^\/+|\/+$/g, "")}.html`;
-    const candidate = path.resolve(staticDir, requested);
+    const clean = req.path.replace(/^\/+|\/+$/g, "");
+    const candidate = path.resolve(staticDir, `${clean || "index"}.html`);
     if (
       candidate.startsWith(staticDir + path.sep) &&
       fs.existsSync(candidate) &&
       fs.statSync(candidate).isFile()
     ) {
       return res.sendFile(candidate);
+    }
+
+    const acceptsHtml = req.accepts(["html", "json", "text"]) === "html";
+    if (acceptsHtml && !path.extname(req.path) && fs.existsSync(notFoundPage)) {
+      return res.status(404).sendFile(notFoundPage);
     }
   }
   return res.status(404).type("text/plain").send("Not found");
