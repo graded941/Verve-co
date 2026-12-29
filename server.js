@@ -12,6 +12,14 @@ const host = "0.0.0.0";
 const app = express();
 app.disable("x-powered-by");
 
+const firebaseConfigPath = path.join(__dirname, "firebase-applet-config.json");
+app.get("/firebase-applet-config.json", (_req, res) => {
+  if (!fs.existsSync(firebaseConfigPath)) {
+    return res.status(404).type("application/json").send({ error: "Not configured" });
+  }
+  return res.type("application/json").sendFile(firebaseConfigPath);
+});
+
 app.use(
   express.static(staticDir, {
     dotfiles: "deny",

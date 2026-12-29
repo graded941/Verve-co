@@ -1,0 +1,329 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ------------------------------------------------------------------
+    // Helper Functions
+    // ------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryFounder() {
+      return isVerifiedEmail() && request.auth.token.email == 'verve.n.co.ke@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryFounder() ||
+        (isVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNonEmptyTrimmedString(val, minLen, maxLen) {
+      return isValidString(val, minLen, maxLen) && val.trim().size() >= minLen;
+    }
+
+    function isValidContactValue(val) {
+      return isNonEmptyTrimmedString(val, 5, 160) &&
+        val.matches('^[A-Za-z0-9._%+\\-@() ]{5,160}$');
+    }
+
+    function isValidDateString(val) {
+      return val is string && (val == '' || val.matches('^\\d{4}-\\d{2}-\\d{2}$'));
+    }
+
+    function isValidStage(val) {
+      return val in ['launch', 'monthly', 'blueprint', 'unsure'];
+    }
+
+    function isValidInquiryStatus(val) {
+      return val in ['new', 'contacted', 'closed'];
+    }
+
+    function isValidSlot(val) {
+      return val in [
+        '09:00-09:30',
+        '10:00-10:30',
+        '11:00-11:30',
+        '14:00-14:30',
+        '15:00-15:30',
+        '16:00-16:30'
+      ];
+    }
+
+    function isValidMeetingFormat(val) {
+      return val in ['google-meet', 'phone-whatsapp', 'nakuru-in-person'];
+    }
+
+    function isValidBookingStatus(val) {
+      return val in ['requested', 'confirmed', 'declined', 'completed'];
+    }
+
+    function isValidFollowUpStatus(val) {
+      return val in ['pending', 'waiting', 'done'];
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'stage',
+          'name',
+          'emailOrPhone',
+          'business',
+          'details',
+          'source',
+          'status',
+          'internalNotes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'stage',
+          'name',
+          'emailOrPhone',
+          'business',
+          'details',
+          'source',
+          'status',
+          'internalNotes',
+          'followUpDate',
+          'calendarEventId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidStage(data.stage) &&
+        isNonEmptyTrimmedString(data.name, 2, 120) &&
+        isValidContactValue(data.emailOrPhone) &&
+        isValidString(data.business, 0, 160) &&
+        isNonEmptyTrimmedString(data.details, 10, 2000) &&
+        data.source == 'contact-form' &&
+        isValidInquiryStatus(data.status) &&
+        isValidString(data.internalNotes, 0, 1000) &&
+        (!('followUpDate' in data) || isValidDateString(data.followUpDate)) &&
+        (!('calendarEventId' in data) || isValidString(data.calendarEventId, 0, 200)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBookingRequest(data) {
+      return data.keys().hasAll([
+          'name',
+          'emailOrPhone',
+          'preferredDate',
+          'preferredSlot',
+          'format',
+          'topic',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name',
+          'emailOrPhone',
+          'preferredDate',
+          'preferredSlot',
+          'format',
+          'topic',
+          'status',
+          'calendarEventId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isNonEmptyTrimmedString(data.name, 2, 120) &&
+        isValidContactValue(data.emailOrPhone) &&
+        data.preferredDate is string &&
+        data.preferredDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        isValidSlot(data.preferredSlot) &&
+        isValidMeetingFormat(data.format) &&
+        isValidString(data.topic, 0, 500) &&
+        isValidBookingStatus(data.status) &&
+        (!('calendarEventId' in data) || isValidString(data.calendarEventId, 0, 200)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFollowUp(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'messageId',
+          'subject',
+          'dueDate',
+          'status',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid',
+          'messageId',
+          'threadId',
+          'subject',
+          'counterparty',
+          'dueDate',
+          'status',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        isNonEmptyTrimmedString(data.messageId, 1, 160) &&
+        (!('threadId' in data) || isValidString(data.threadId, 0, 160)) &&
+        isNonEmptyTrimmedString(data.subject, 1, 240) &&
+        (!('counterparty' in data) || isValidString(data.counterparty, 0, 200)) &&
+        isValidDateString(data.dueDate) &&
+        isValidFollowUpStatus(data.status) &&
+        isValidString(data.note, 0, 500) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        isNonEmptyTrimmedString(data.email, 5, 160) &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------
+    // Inquiries: public write-only submission, verified admin-only reads
+    // ------------------------------------------------------------------
+    match /inquiries/{inquiryId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().internalNotes == '' &&
+        (!('followUpDate' in incoming()) || incoming().followUpDate == '') &&
+        (!('calendarEventId' in incoming()) || incoming().calendarEventId == '') &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'internalNotes',
+          'followUpDate',
+          'calendarEventId',
+          'updatedAt'
+        ]) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().stage == existing().stage &&
+        incoming().name == existing().name &&
+        incoming().emailOrPhone == existing().emailOrPhone &&
+        incoming().business == existing().business &&
+        incoming().details == existing().details &&
+        incoming().source == existing().source;
+
+      allow delete: if isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // Booking Requests: public slot request creation, admin-only reads
+    // ------------------------------------------------------------------
+    match /bookingRequests/{bookingId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(bookingId) &&
+        isValidBookingRequest(incoming()) &&
+        incoming().status == 'requested' &&
+        (!('calendarEventId' in incoming()) || incoming().calendarEventId == '') &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(bookingId) &&
+        isValidBookingRequest(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'calendarEventId',
+          'updatedAt'
+        ]) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().name == existing().name &&
+        incoming().emailOrPhone == existing().emailOrPhone &&
+        incoming().preferredDate == existing().preferredDate &&
+        incoming().preferredSlot == existing().preferredSlot &&
+        incoming().format == existing().format &&
+        incoming().topic == existing().topic;
+
+      allow delete: if isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // Gmail Follow-Ups: verified admin-only read/write
+    // ------------------------------------------------------------------
+    match /followUps/{followUpId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidId(followUpId) &&
+        isValidFollowUp(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(followUpId) &&
+        isValidFollowUp(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['dueDate', 'status', 'note', 'updatedAt']) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().messageId == existing().messageId &&
+        incoming().subject == existing().subject &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // Admins: primary verified founder manages allowlist
+    // ------------------------------------------------------------------
+    match /admins/{uid} {
+      allow get: if isPrimaryFounder() || (isVerifiedEmail() && request.auth.uid == uid);
+      allow list: if isPrimaryFounder();
+      allow create: if isPrimaryFounder() &&
+        isValidId(uid) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isPrimaryFounder() &&
+        isValidId(uid) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isPrimaryFounder();
+    }
+
+    // ------------------------------------------------------------------
+    // Default deny everything else
+    // ------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

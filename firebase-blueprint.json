@@ -1,0 +1,254 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A project inquiry submitted by a prospective client through contact.html. Public visitors may create new inquiries; only verified founder admins may read, list, update status/notes/follow-up/calendar link, or delete them.",
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": ["launch", "monthly", "blueprint", "unsure"],
+          "description": "Selected starting point from the contact form or Starting Point Finder."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Prospective client full name or first name."
+        },
+        "emailOrPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9._%+\\-@() ]{5,160}$",
+          "description": "Reply email address or WhatsApp/phone number supplied by the prospect."
+        },
+        "business": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional business type and town."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Project description or workflow note."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["contact-form"],
+          "description": "Origin surface for the inquiry submission."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "closed"],
+          "description": "Founder follow-up state. Always initialized to 'new' on create."
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional founder follow-up notes. Always initialized to empty string on create."
+        },
+        "followUpDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Optional founder follow-up reminder date (YYYY-MM-DD)."
+        },
+        "calendarEventId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional linked Google Calendar event ID when scheduled from Workspace."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created or last updated by an admin."
+        }
+      },
+      "required": [
+        "stage",
+        "name",
+        "emailOrPhone",
+        "business",
+        "details",
+        "source",
+        "status",
+        "internalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "A public meeting slot request submitted without exposing founder Google Calendars. Public visitors may create; only verified founder admins may read, list, update status/calendar link, or delete.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "emailOrPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9._%+\\-@() ]{5,160}$"
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "preferredSlot": {
+          "type": "string",
+          "enum": ["09:00-09:30", "10:00-10:30", "11:00-11:30", "14:00-14:30", "15:00-15:30", "16:00-16:30"]
+        },
+        "format": {
+          "type": "string",
+          "enum": ["google-meet", "phone-whatsapp", "nakuru-in-person"]
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "confirmed", "declined", "completed"]
+        },
+        "calendarEventId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "emailOrPhone",
+        "preferredDate",
+        "preferredSlot",
+        "format",
+        "topic",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FollowUp": {
+      "title": "FollowUp",
+      "description": "Founder-only follow-up tracker item linked to a Gmail message or thread.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "messageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "threadId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "counterparty": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "waiting", "done"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "messageId",
+        "subject",
+        "dueDate",
+        "status",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Optional allowlist record enabling additional verified founder UIDs to manage inquiries, bookings, and follow-ups.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Public-create, verified-admin-only read/list/update/delete project inquiries with optional follow-up date and linked Calendar event ID."
+    },
+    "/bookingRequests/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Public-create, verified-admin-only read/list/update/delete meeting slot requests from prospects."
+    },
+    "/followUps/{followUpId}": {
+      "schema": { "$ref": "#/entities/FollowUp" },
+      "description": "Verified-admin-only Gmail follow-up reminder records."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Founder admin allowlist keyed by Firebase Auth UID. Managed only by the primary verified founder account."
+    }
+  }
+}

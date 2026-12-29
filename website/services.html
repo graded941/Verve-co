@@ -28,6 +28,29 @@
   <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Creative & Digital Agency Services",
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "Verve&Co",
+        "email": "mailto:verve.n.co.ke@gmail.com",
+        "areaServed": "Nakuru, Kenya"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Verve&Co Service Areas",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social content" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brand building" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Scoped custom software" } }
+        ]
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,7 +112,7 @@
         </div>
 
         <ol class="services-grid">
-          <li class="service-item" id="content">
+          <li class="service-item" id="content" data-reveal="fade">
             <div class="service-top">
               <span class="service-index">01</span>
               <h3>Social content</h3>
@@ -108,7 +131,7 @@
             <p class="service-lead"><strong>Founders leading:</strong> Aryn (posters &amp; creative) · Keith (video &amp; photography)</p>
           </li>
 
-          <li class="service-item" id="brand">
+          <li class="service-item" id="brand" data-reveal="fade" data-reveal-delay="1">
             <div class="service-top">
               <span class="service-index">02</span>
               <h3>Brand building</h3>
@@ -127,7 +150,7 @@
             <p class="service-lead"><strong>Founder leading:</strong> Aryn (marketing &amp; creative work)</p>
           </li>
 
-          <li class="service-item" id="websites">
+          <li class="service-item" id="websites" data-reveal="fade" data-reveal-delay="2">
             <div class="service-top">
               <span class="service-index">03</span>
               <h3>Websites</h3>
@@ -146,7 +169,7 @@
             <p class="service-lead"><strong>Founder leading:</strong> Erastus (web development &amp; technical leadership)</p>
           </li>
 
-          <li class="service-item" id="software">
+          <li class="service-item" id="software" data-reveal="fade" data-reveal-delay="3">
             <div class="service-top">
               <span class="service-index">04</span>
               <h3>Software</h3>

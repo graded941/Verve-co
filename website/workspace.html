@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en-KE" data-type="service" data-radius="sharp" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar &amp; Gmail Workspace | Verve&amp;Co Nakuru</title>
+  <meta name="description" content="Connect your Google account to schedule meetings in Google Calendar and manage project emails in Gmail from Verve&amp;Co.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="service">
+  <meta name="theme-color" content="#090909">
+  <link rel="icon" type="image/png" href="assets/brand/verve-logo.png">
+  <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Verve&amp;Co home">
+        <img src="assets/brand/verve-logo.png" alt="" width="36" height="36">
+        <span>Verve<span class="brand-amp">&amp;</span>Co</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+        hidden
+      >
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <a class="nav-home-mobile" href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="process.html">Process</a>
+        <a href="pricing.html">Packages</a>
+        <a class="nav-cta-mobile" href="contact.html">Plan a project</a>
+      </nav>
+
+      <a class="button button--gold header-action" href="contact.html">Plan a project</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--dark" aria-labelledby="workspace-page-title">
+      <div class="wrap page-hero-layout">
+        <div>
+          <p class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Workspace</span></p>
+          <h1 id="workspace-page-title">Meetings &amp; email workspace.</h1>
+        </div>
+        <p class="page-hero-lede">Connect with Google to check availability, schedule meetings in Google Calendar, and read, organize, draft, or reply to emails in Gmail. Your access token stays in memory only and is cleared when you sign out or reload.</p>
+      </div>
+    </section>
+
+    <section class="ws-section" aria-label="Google Calendar and Gmail workspace">
+      <div class="wrap">
+        <!-- Checking auth state -->
+        <div class="ws-auth-card" id="ws-checking" role="status" aria-live="polite">
+          <p class="ws-auth-eyebrow">Connecting</p>
+          <h2>Checking your session…</h2>
+          <p>Preparing Google Calendar and Gmail sign-in.</p>
+        </div>
+
+        <!-- Signed-out connect gate (no mock data) -->
+        <div class="ws-auth-card" id="ws-signed-out" hidden>
+          <p class="ws-auth-eyebrow">Google Workspace</p>
+          <h2>Connect Google Calendar and Gmail</h2>
+          <p class="ws-auth-copy">Sign in with your Google account to view your real schedule, check free/busy times, book meetings with optional Google Meet links, and manage your Gmail inbox directly from this page.</p>
+
+          <ul class="ws-cap-list" aria-label="Capabilities unlocked after signing in">
+            <li>
+              <strong>Google Calendar</strong>
+              <span>Browse upcoming meetings, check day availability, and schedule, edit, or delete events with confirmation before changes.</span>
+            </li>
+            <li>
+              <strong>Gmail</strong>
+              <span>Search folders, read messages safely as plain text, star or archive threads, save drafts, and send replies after confirming.</span>
+            </li>
+          </ul>
+
+          <p class="ws-banner" id="ws-auth-notice" role="status" aria-live="polite" hidden></p>
+
+          <div class="ws-signin-row">
+            <button class="gsi-material-button" type="button" id="ws-signin-btn">
+              <span class="gsi-material-button-state" aria-hidden="true"></span>
+              <span class="gsi-material-button-content-wrapper">
+                <span class="gsi-material-button-icon" aria-hidden="true">
+                  <svg class="gsi-svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    <path fill="none" d="M0 0h48v48H0z"></path>
+                  </svg>
+                </span>
+                <span class="gsi-material-button-contents">Sign in with Google</span>
+              </span>
+            </button>
+            <a class="text-link" href="contact.html">Back to project inquiry form</a>
+          </div>
+          <p class="ws-privacy-note">No data is stored on this site. Every action that sends an email, updates or deletes a meeting, or moves a message asks for confirmation first.</p>
+        </div>
+
+        <!-- Authenticated Workspace -->
+        <div id="ws-authenticated" hidden>
+          <div class="ws-topbar">
+            <div class="ws-tabs" role="tablist" aria-label="Workspace tools">
+              <button class="ws-tab" type="button" id="tab-calendar" role="tab" aria-selected="true" aria-controls="panel-calendar">Google Calendar</button>
+              <button class="ws-tab" type="button" id="tab-gmail" role="tab" aria-selected="false" aria-controls="panel-gmail">Gmail</button>
+            </div>
+            <div class="ws-account">
+              <a class="button button--ghost button--sm" href="contact.html#founder-inbox">Lead inbox</a>
+              <span class="ws-user-email" id="ws-user-email"></span>
+              <button class="button button--ghost button--sm" type="button" id="ws-signout-btn">Sign out</button>
+            </div>
+          </div>
+
+          <!-- Calendar Panel -->
+          <div class="ws-panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar">
+            <div class="ws-panel-head">
+              <div class="ws-panel-controls">
+                <label class="ws-inline-label" for="cal-select">Calendar</label>
+                <select class="ws-select" id="cal-select"></select>
+                <button class="button button--ghost button--sm" type="button" id="cal-refresh-btn">Refresh</button>
+              </div>
+              <p class="ws-banner" id="cal-status" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="ws-cal-layout">
+              <div class="ws-card">
+                <h2 class="ws-card-title" id="event-form-title">Schedule a meeting</h2>
+                <form class="ws-form" id="event-form" novalidate>
+                  <div class="ws-field">
+                    <label for="event-title">Meeting title</label>
+                    <input id="event-title" type="text" maxlength="160" placeholder="e.g. Verve&amp;Co Scoping Call" required>
+                  </div>
+
+                  <div class="ws-row-three">
+                    <div class="ws-field">
+                      <label for="event-date">Date</label>
+                      <input id="event-date" type="date" required>
+                    </div>
+                    <div class="ws-field">
+                      <label for="event-time">Start time</label>
+                      <input id="event-time" type="time" required>
+                    </div>
+                    <div class="ws-field">
+                      <label for="event-duration">Duration</label>
+                      <select id="event-duration">
+                        <option value="30">30 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60">60 min</option>
+                        <option value="90">90 min</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="ws-availability-row">
+                    <button class="button button--ghost button--sm" type="button" id="cal-check-freebusy">Check day availability</button>
+                    <p class="ws-availability-box" id="cal-availability-box" hidden></p>
+                  </div>
+
+                  <div class="ws-field">
+                    <label for="event-attendee">Attendee email(s), comma-separated (optional)</label>
+                    <input id="event-attendee" type="text" placeholder="e.g. client@business.co.ke">
+                  </div>
+
+                  <div class="ws-field">
+                    <label for="event-location">Location or call note (optional)</label>
+                    <input id="event-location" type="text" placeholder="e.g. Nakuru CBD or Google Meet">
+                  </div>
+
+                  <label class="ws-checkbox">
+                    <input id="event-meet" type="checkbox" checked>
+                    <span>Generate a Google Meet video link for this meeting</span>
+                  </label>
+
+                  <div class="ws-field">
+                    <label for="event-desc">Agenda or notes (optional)</label>
+                    <textarea id="event-desc" rows="3" placeholder="Brief agenda, project goals, or items to prepare."></textarea>
+                  </div>
+
+                  <div class="ws-item-actions">
+                    <button class="button button--gold" type="submit" id="event-submit-btn">Schedule meeting</button>
+                    <button class="button button--ghost" type="button" id="event-cancel-edit" hidden>Cancel edit</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="ws-card">
+                <h2 class="ws-card-title">Upcoming meetings</h2>
+                <div class="ws-list" id="cal-events-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gmail Panel -->
+          <div class="ws-panel" id="panel-gmail" role="tabpanel" aria-labelledby="tab-gmail" hidden>
+            <div class="ws-panel-head">
+              <div class="ws-gmail-toolbar">
+                <label class="sr-only-heading" for="gmail-label-select">Mail folder</label>
+                <select class="ws-select" id="gmail-label-select">
+                  <option value="INBOX">Inbox</option>
+                  <option value="SENT">Sent</option>
+                  <option value="DRAFT">Drafts</option>
+                  <option value="STARRED">Starred</option>
+                  <option value="TRASH">Trash</option>
+                </select>
+
+                <form class="ws-search-form" id="gmail-search-form">
+                  <label class="sr-only-heading" for="gmail-search-input">Search emails</label>
+                  <input class="ws-search-input" id="gmail-search-input" type="search" placeholder="Search subject, sender, or keywords">
+                  <button class="button button--ghost button--sm" type="submit">Search</button>
+                </form>
+
+                <button class="button button--ghost button--sm" type="button" id="gmail-refresh-btn">Refresh</button>
+              </div>
+              <p class="ws-banner" id="gmail-status" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <details class="ws-compose-box" id="gmail-compose-details">
+              <summary>Compose email or save draft</summary>
+              <form class="ws-form ws-compose-form" id="compose-form" novalidate>
+                <input type="hidden" id="compose-thread-id" value="">
+                <input type="hidden" id="compose-in-reply-to" value="">
+                <div class="ws-field">
+                  <label for="compose-template">Email template (optional)</label>
+                  <select id="compose-template">
+                    <option value="">Choose a Verve&amp;Co template…</option>
+                    <option value="scoping">Scoping reply &amp; discovery questions</option>
+                    <option value="quote">Quote &amp; confirm-before-booking note</option>
+                    <option value="meeting">Meeting slot confirmation</option>
+                    <option value="followup">Follow-up check-in</option>
+                    <option value="handover">Project handover summary</option>
+                  </select>
+                </div>
+                <div class="ws-row-two">
+                  <div class="ws-field">
+                    <label for="compose-to">To</label>
+                    <input id="compose-to" type="text" placeholder="recipient@example.com" required>
+                  </div>
+                  <div class="ws-field">
+                    <label for="compose-cc">Cc (optional)</label>
+                    <input id="compose-cc" type="text" placeholder="colleague@example.com">
+                  </div>
+                </div>
+                <div class="ws-field">
+                  <label for="compose-subject">Subject</label>
+                  <input id="compose-subject" type="text" placeholder="Re: Verve&amp;Co project inquiry" required>
+                </div>
+                <div class="ws-field">
+                  <label for="compose-body">Message</label>
+                  <textarea id="compose-body" rows="5" placeholder="Write your message here."></textarea>
+                </div>
+                <div class="ws-item-actions">
+                  <button class="button button--gold" type="submit" id="compose-send-btn">Send email</button>
+                  <button class="button button--ghost" type="button" id="compose-draft-btn">Save draft</button>
+                </div>
+              </form>
+            </details>
+
+            <div class="ws-gmail-grid">
+              <div class="ws-card ws-card--tight">
+                <h2 class="ws-card-title ws-card-title--pad">Messages</h2>
+                <div class="gmail-list" id="gmail-list"></div>
+              </div>
+              <div class="ws-card">
+                <div class="gmail-reader" id="gmail-reader">
+                  <p class="ws-empty">Select an email to read it here.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-card ws-followups-card">
+              <div class="ws-card-head-row">
+                <h2 class="ws-card-title">Follow-up tracker</h2>
+                <button class="button button--ghost button--sm" type="button" id="fu-refresh-btn">Refresh</button>
+              </div>
+              <p class="ws-banner" id="fu-status" role="status" aria-live="polite" hidden></p>
+              <div class="ws-list" id="fu-list">
+                <p class="ws-empty">Open any email above to schedule a follow-up reminder.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ws-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="ws-dialog-inner">
+      <h2 id="confirm-dialog-title">Confirm action</h2>
+      <p id="confirm-dialog-message"></p>
+      <div class="ws-dialog-actions">
+        <button class="button button--ghost button--sm" type="button" id="confirm-dialog-cancel">Cancel</button>
+        <button class="button button--gold button--sm" type="button" id="confirm-dialog-ok">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand--footer" href="index.html" aria-label="Verve&amp;Co home">
+        <img src="assets/brand/verve-logo.png" alt="" width="28" height="28">
+        <span>Verve<span class="brand-amp">&amp;</span>Co</span>
+      </a>
+      <p class="footer-meta">Nakuru, Kenya <span aria-hidden="true">·</span> © 2026 Verve&amp;Co <span aria-hidden="true">·</span> <a href="mailto:verve.n.co.ke@gmail.com">verve.n.co.ke@gmail.com</a></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="process.html">Process</a>
+        <a href="pricing.html">Packages</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script type="module" src="workspace.js"></script>
+</body>
+</html>

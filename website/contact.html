@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plan a Project | Verve&amp;Co Nakuru</title>
-  <meta name="description" content="Email Verve&amp;Co directly at verve.n.co.ke@gmail.com or draft your project inquiry notes locally to open in your email app.">
+  <meta name="description" content="Email Verve&amp;Co at verve.n.co.ke@gmail.com, draft your inquiry locally, or submit your project brief directly to the founders in Nakuru.">
   <meta name="page-type" content="service">
   <meta name="theme-color" content="#090909">
   <!-- OWNER ACTION BEFORE LAUNCH: Once a canonical public domain is registered, add
@@ -84,7 +84,7 @@
           <div class="contact-notice" role="region" aria-label="Direct email contact">
             <strong>Direct email</strong>
             <p><a class="contact-email-link" href="mailto:verve.n.co.ke@gmail.com?subject=Verve%26Co%20project%20inquiry">verve.n.co.ke@gmail.com</a></p>
-            <p class="owner-note">No account or online checkout needed. Rates and terms are confirmed in writing before booking.</p>
+            <p class="owner-note">No account or online checkout needed. Rates and terms are confirmed in writing before booking. Need a live call? <a class="contact-email-link" href="#book-call">Request a 30-minute call slot</a>.</p>
             <details class="owner-details">
               <summary>Remaining pre-launch items</summary>
               <ol class="owner-steps">
@@ -111,8 +111,8 @@
         </div>
 
         <div class="brief-panel">
-          <h2 id="brief-title">Draft your project email</h2>
-          <p class="brief-sub">Nothing is stored on this website. Build your notes below and open them straight in your email app—or copy them locally.</p>
+          <h2 id="brief-title">Send or draft your project inquiry</h2>
+          <p class="brief-sub">Submit directly below so the founders can reply, or open the draft straight in your email app. Name and reply contact are only required for direct submission.</p>
 
           <form class="brief-form" id="brief-form" novalidate>
             <fieldset class="brief-field">
@@ -137,28 +137,131 @@
               </div>
             </fieldset>
 
-            <div class="brief-field">
-              <label for="brief-business">Business type and town (optional)</label>
-              <input id="brief-business" name="business" type="text" placeholder="e.g. Clinic in Nakuru CBD, agrovet, boutique hotel" autocomplete="organization">
+            <div class="brief-row-two">
+              <div class="brief-field">
+                <label for="brief-name">Your name (for direct submit)</label>
+                <input id="brief-name" name="name" type="text" maxlength="120" placeholder="e.g. Wanjiku Mwangi" autocomplete="name">
+              </div>
+
+              <div class="brief-field">
+                <label for="brief-contact">Email or WhatsApp number (for direct submit)</label>
+                <input id="brief-contact" name="emailOrPhone" type="text" maxlength="160" placeholder="e.g. name@clinic.co.ke or +254 7..." autocomplete="email">
+              </div>
             </div>
 
             <div class="brief-field">
-              <label for="brief-need">What do you need help with? (optional)</label>
-              <textarea id="brief-need" name="need" rows="4" placeholder="Briefly describe what you want to launch, update, or scope."></textarea>
+              <label for="brief-business">Business type and town (optional)</label>
+              <input id="brief-business" name="business" type="text" maxlength="160" placeholder="e.g. Clinic in Nakuru CBD, agrovet, boutique hotel" autocomplete="organization">
+            </div>
+
+            <div class="brief-field">
+              <label for="brief-need">What do you need help with?</label>
+              <textarea id="brief-need" name="need" rows="4" maxlength="2000" placeholder="Briefly describe what you want to launch, update, or scope (at least 10 characters for direct submit)."></textarea>
             </div>
 
             <div class="brief-actions">
-              <a class="button button--gold" id="mailto-brief" href="mailto:verve.n.co.ke@gmail.com?subject=Verve%26Co%20project%20inquiry">Open email draft</a>
+              <button class="button button--gold" type="button" id="submit-inquiry">Submit directly</button>
+              <a class="button button--ghost" id="mailto-brief" href="mailto:verve.n.co.ke@gmail.com?subject=Verve%26Co%20project%20inquiry">Open email draft</a>
               <button class="button button--ghost" type="button" id="copy-brief">Copy notes</button>
               <button class="button button--ghost" type="button" id="share-brief" hidden>Share</button>
               <button class="button button--ghost" type="button" id="clear-brief">Clear</button>
             </div>
             <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
+            <p class="inquiry-receipt" id="inquiry-receipt" role="status" aria-live="polite" hidden></p>
 
-            <label class="brief-preview-label" for="brief-output">Preview of email message</label>
+            <label class="brief-preview-label" for="brief-output">Preview of email draft</label>
             <textarea class="brief-output" id="brief-output" rows="5" readonly aria-label="Generated email draft preview"></textarea>
           </form>
         </div>
+      </div>
+
+      <div class="wrap slot-section" id="book-call">
+        <div class="slot-layout">
+          <div class="slot-intro">
+            <p class="eyebrow eyebrow--gold">Discovery call</p>
+            <h2 id="book-call-title">Request a 30-minute call slot.</h2>
+            <p>Choose a preferred day and East Africa Time (EAT) window without signing in. Slots are requests only—we check founder availability and confirm before sending a calendar invite or WhatsApp call note.</p>
+          </div>
+
+          <form class="brief-panel slot-form" id="booking-form" novalidate>
+            <div class="brief-row-two">
+              <div class="brief-field">
+                <label for="book-name">Your name</label>
+                <input id="book-name" name="name" type="text" maxlength="120" placeholder="e.g. Amina Otieno" autocomplete="name" required>
+              </div>
+              <div class="brief-field">
+                <label for="book-contact">Email or WhatsApp number</label>
+                <input id="book-contact" name="emailOrPhone" type="text" maxlength="160" placeholder="e.g. name@business.co.ke or +254 7..." autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="brief-row-three">
+              <div class="brief-field">
+                <label for="book-date">Preferred date</label>
+                <input id="book-date" name="preferredDate" type="date" required>
+              </div>
+              <div class="brief-field">
+                <label for="book-slot">Time window (EAT)</label>
+                <select id="book-slot" name="preferredSlot">
+                  <option value="09:00-09:30">09:00 – 09:30</option>
+                  <option value="10:00-10:30" selected>10:00 – 10:30</option>
+                  <option value="11:00-11:30">11:00 – 11:30</option>
+                  <option value="14:00-14:30">14:00 – 14:30</option>
+                  <option value="15:00-15:30">15:00 – 15:30</option>
+                  <option value="16:00-16:30">16:00 – 16:30</option>
+                </select>
+              </div>
+              <div class="brief-field">
+                <label for="book-format">Meeting format</label>
+                <select id="book-format" name="format">
+                  <option value="google-meet">Google Meet</option>
+                  <option value="phone-whatsapp">Phone / WhatsApp</option>
+                  <option value="nakuru-in-person">In person (Nakuru CBD)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="brief-field">
+              <label for="book-topic">What should we cover? (optional)</label>
+              <input id="book-topic" name="topic" type="text" maxlength="500" placeholder="e.g. Digital Launch Pack questions or software scoping">
+            </div>
+
+            <div class="brief-actions">
+              <button class="button button--gold" type="submit" id="book-submit">Request call slot</button>
+            </div>
+            <p class="brief-status" id="book-status" role="status" aria-live="polite"></p>
+            <p class="inquiry-receipt" id="book-receipt" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="wrap inbox-wrap">
+        <details class="founder-inbox" id="founder-inbox">
+          <summary>Founder lead inbox</summary>
+          <div class="inbox-panel">
+            <div class="inbox-toolbar">
+              <div>
+                <h3 class="inbox-title">Saved inquiries &amp; call requests</h3>
+                <p class="inbox-status" id="inbox-status" role="status" aria-live="polite">Restricted to verified founder Google sign-in.</p>
+              </div>
+              <div class="inbox-actions">
+                <button class="button button--gold button--sm" type="button" id="inbox-signin">Sign in with Google</button>
+                <a class="button button--gold button--sm" id="inbox-workspace-link" href="workspace.html" hidden>Open Workspace</a>
+                <button class="button button--ghost button--sm" type="button" id="inbox-refresh" hidden>Refresh</button>
+                <button class="button button--ghost button--sm" type="button" id="inbox-signout" hidden>Sign out</button>
+              </div>
+            </div>
+            <p class="followup-summary" id="inbox-followup-summary" hidden></p>
+            <div class="inbox-section-block">
+              <h4 class="inbox-subhead">Project inquiries</h4>
+              <div class="inbox-list" id="inbox-list"></div>
+            </div>
+            <div class="inbox-section-block" id="bookings-block" hidden>
+              <h4 class="inbox-subhead">Requested call slots</h4>
+              <div class="inbox-list" id="inbox-bookings-list"></div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -181,5 +284,6 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script type="module" src="firebase-contact.js"></script>
 </body>
 </html>
