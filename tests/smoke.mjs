@@ -17,6 +17,8 @@ const prodPages = [
   "process.html",
   "pricing.html",
   "contact.html",
+  "privacy.html",
+  "terms.html",
 ];
 const allHtml = [...prodPages, "workspace.html", "404.html"];
 
@@ -187,6 +189,81 @@ function testStaticPagesAndAssets() {
   const rules = fs.readFileSync(path.join(rootDir, "firestore.rules"), "utf8");
   assert.ok(blueprint.includes("/bookingRequests/") && blueprint.includes("/followUps/"));
   assert.ok(rules.includes("match /bookingRequests/") && rules.includes("match /followUps/"));
+
+  // Verify PWA manifest, separate any/maskable PNG icons, apple-touch-icon, sw.js exclusions, and pwa.js safety
+  const manifestPath = path.join(siteDir, "manifest.webmanifest");
+  assert.ok(fs.existsSync(manifestPath), "Missing website/manifest.webmanifest");
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  assert.equal(manifest.id, "/");
+  assert.equal(manifest.start_url, "/");
+  assert.equal(manifest.scope, "/");
+  assert.equal(manifest.display, "standalone");
+  assert.ok(manifest.short_name && manifest.short_name.length <= 12, "manifest short_name must be <= 12 chars");
+  const has192Any = manifest.icons.some((i) => i.sizes === "192x192" && i.purpose === "any" && i.type === "image/png");
+  const has512Any = manifest.icons.some((i) => i.sizes === "512x512" && i.purpose === "any" && i.type === "image/png");
+  const has512Mask = manifest.icons.some((i) => i.sizes === "512x512" && i.purpose === "maskable" && i.type === "image/png");
+  assert.ok(has192Any && has512Any && has512Mask, "Manifest must declare separate any (192, 512) and maskable (512) PNG icons");
+  for (const icon of manifest.icons) {
+    assert.ok(fs.existsSync(path.join(siteDir, icon.src)), `Missing manifest icon ${icon.src}`);
+  }
+  assert.ok(fs.existsSync(path.join(siteDir, "assets/brand/apple-touch-icon.png")), "Missing apple-touch-icon.png");
+
+  const swJs = fs.readFileSync(path.join(siteDir, "sw.js"), "utf8");
+  assert.ok(swJs.includes('"/firebase-applet-config.json"') && swJs.includes('"/workspace.html"'), "sw.js must exclude config & workspace");
+  assert.ok(!/PRECACHE_URLS\s*=\s*\[[^\]]*workspace\.html/s.test(swJs), "sw.js must never precache workspace.html");
+  assert.ok(!/PRECACHE_URLS\s*=\s*\[[^\]]*firebase-applet-config\.json/s.test(swJs), "sw.js must never precache firebase-applet-config.json");
+
+  const pwaJs = fs.readFileSync(path.join(siteDir, "pwa.js"), "utf8");
+  const pwaCodeOnly = pwaJs.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+  assert.ok(!pwaCodeOnly.includes("innerHTML"), "website/pwa.js must not use innerHTML");
+  assert.ok(pwaJs.includes("beforeinstallprompt") && pwaJs.includes("ios-install-dialog"));
+
+  for (const page of prodPages) {
+    const html = fs.readFileSync(path.join(siteDir, page), "utf8");
+    assert.ok(html.includes('rel="manifest" href="manifest.webmanifest"'), `Missing manifest link in ${page}`);
+    assert.ok(html.includes('id="pwa-install-btn"'), `Missing install button in ${page}`);
+    assert.ok(html.includes('src="pwa.js"'), `Missing pwa.js loader in ${page}`);
+  }
+
+  // Verify Convert-to-Lead, post-booking confirmation draft, and founder team allowlist manager
+  assert.ok(wsJs.includes("Convert to Lead") && wsJs.includes("handleConvertEmailToLead"));
+  assert.ok(wsJs.includes("actions.appendChild(trashBtn)"), "workspace.js must keep Trash button wired");
+  assert.ok(wsHtml.includes('id="cal-post-create-banner"') && wsJs.includes("lastCreatedMeetingDraft"));
+  assert.ok(contactHtml.includes('id="admins-block"') && contactHtml.includes('id="admin-add-form"'));
+  assert.ok(fbClient.includes("setupAdminManager") && fbClient.includes("isPrimaryFounder"));
+
+  // Publishing conduct checks: legal links, accessibility baseline, form notices, robots/sitemap
+  for (const file of allHtml) {
+    const html = fs.readFileSync(path.join(siteDir, file), "utf8");
+    assert.ok(html.includes('lang="en-KE"'), `Missing lang="en-KE" in ${file}`);
+    assert.ok(html.includes('class="skip-link"'), `Missing skip-link in ${file}`);
+    const h1Count = (html.match(/<h1\b/g) || []).length;
+    assert.equal(h1Count, 1, `Expected exactly one <h1> in ${file}, found ${h1Count}`);
+    const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/);
+    assert.ok(
+      footerMatch && footerMatch[0].includes('href="privacy.html"') && footerMatch[0].includes('href="terms.html"'),
+      `Footer in ${file} must link to privacy.html and terms.html`
+    );
+  }
+  assert.ok(
+    !contactHtml.includes("Remaining pre-launch items"),
+    "Internal pre-launch checklist must not be publicly visible on contact.html"
+  );
+  assert.ok(
+    (contactHtml.match(/class="form-privacy-note"/g) || []).length >= 2,
+    "Both inquiry and call-slot forms must include a privacy notice"
+  );
+  const privacyHtml = fs.readFileSync(path.join(siteDir, "privacy.html"), "utf8");
+  assert.ok(privacyHtml.includes("Limited Use"), "privacy.html must disclose Google API Limited Use policy");
+  const robotsTxt = fs.readFileSync(path.join(siteDir, "robots.txt"), "utf8");
+  assert.ok(
+    robotsTxt.includes("Disallow: /workspace") && robotsTxt.includes("Disallow: /firebase-applet-config.json"),
+    "robots.txt must disallow private Workspace and config JSON"
+  );
+  assert.ok(
+    sitemapXml.includes("privacy.html") && sitemapXml.includes("terms.html"),
+    "sitemap.xml must include privacy.html and terms.html"
+  );
 }
 
 function makeFakeElement(id, initial = {}) {
@@ -394,6 +471,8 @@ async function testExpressRoutes() {
       "/process",
       "/pricing",
       "/contact",
+      "/privacy",
+      "/terms",
       "/workspace",
       "/index.html",
       "/services.html",
@@ -401,6 +480,8 @@ async function testExpressRoutes() {
       "/process.html",
       "/pricing.html",
       "/contact.html",
+      "/privacy.html",
+      "/terms.html",
       "/workspace.html",
       "/styles.css",
       "/script.js",
@@ -411,6 +492,13 @@ async function testExpressRoutes() {
       "/sitemap.xml",
       "/assets/brand/verve-logo.png",
       "/assets/brand/verve-share.jpg",
+      "/assets/brand/pwa-192x192.png",
+      "/assets/brand/pwa-512x512.png",
+      "/assets/brand/pwa-maskable-512x512.png",
+      "/assets/brand/apple-touch-icon.png",
+      "/manifest.webmanifest",
+      "/sw.js",
+      "/pwa.js",
       "/assets/work/study-posters.jpg",
       "/assets/work/study-brand.jpg",
       "/assets/work/study-web.jpg",
@@ -423,6 +511,17 @@ async function testExpressRoutes() {
     for (const route of okRoutes) {
       const res = await fetch(`${baseUrl}${route}`);
       assert.equal(res.status, 200, `Expected 200 for ${route}, got ${res.status}`);
+      if (route === "/") {
+        assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+        assert.equal(res.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+        assert.equal(res.headers.get("cross-origin-opener-policy"), "same-origin-allow-popups");
+        assert.ok(res.headers.get("permissions-policy"));
+        assert.equal(res.headers.get("x-frame-options"), null, "Do not send X-Frame-Options (breaks iframe preview)");
+      }
+      if (route === "/manifest.webmanifest") {
+        const ct = res.headers.get("content-type") || "";
+        assert.ok(ct.includes("application/manifest+json"), `Expected manifest MIME type, got ${ct}`);
+      }
     }
 
     const notFoundHtml = await fetch(`${baseUrl}/missing-page`, {
@@ -431,7 +530,15 @@ async function testExpressRoutes() {
     assert.equal(notFoundHtml.status, 404, "Expected 404 for /missing-page");
     assert.ok((await notFoundHtml.text()).includes("Page not found"));
 
-    for (const blocked of ["/founder/website-notes/facts.md", "/server.js", "/firestore.rules", "/missing-asset.png"]) {
+    for (const blocked of [
+      "/founder/website-notes/facts.md",
+      "/DESIGN.md",
+      "/PRODUCT.md",
+      "/.impeccable/config.json",
+      "/server.js",
+      "/firestore.rules",
+      "/missing-asset.png",
+    ]) {
       const res = await fetch(`${baseUrl}${blocked}`);
       assert.equal(res.status, 404, `Expected 404 for ${blocked}, got ${res.status}`);
     }

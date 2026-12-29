@@ -4104,6 +4104,152 @@ a.sheet-frame:focus-visible {
   }
 }
 
+/* PWA install button, offline indicator, post-booking draft & founder allowlist */
+.footer-install-btn {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #4d4942;
+  background: transparent;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.footer-install-btn:hover {
+  border-color: var(--gold);
+  background: #1b1710;
+}
+
+.offline-banner {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 90;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  max-inline-size: min(26rem, calc(100vw - 2rem));
+  border: 1px solid var(--gold);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.cal-post-create {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--gold);
+  background: #1c160c;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.cal-post-create p {
+  margin: 0;
+  color: var(--paper);
+  font-size: 0.875rem;
+}
+
+.admin-help {
+  margin: 0;
+  color: var(--on-dark-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  max-inline-size: 46rem;
+}
+
+.admin-add-form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid #2b2822;
+  background: var(--ink);
+}
+
+.admin-add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+/* Legal pages (privacy.html, terms.html) & form privacy notices */
+.legal-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.legal-article {
+  max-inline-size: 46rem;
+  display: grid;
+  gap: 0.9rem;
+  color: var(--body-ink);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.legal-article h2 {
+  margin: 1.4rem 0 0.15rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.legal-article h2:first-child {
+  margin-block-start: 0;
+}
+
+.legal-article p,
+.legal-article ul {
+  margin: 0;
+}
+
+.legal-article ul {
+  padding-inline-start: 1.35rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.legal-article a {
+  color: #5d3d0b;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-article a:hover {
+  color: var(--ink);
+}
+
+.legal-article code {
+  font-size: 0.92em;
+  color: var(--ink);
+}
+
+.form-privacy-note {
+  margin: 0;
+  color: var(--on-dark-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.form-privacy-note a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (forced-colors: active) {
   a:focus-visible,
   button:focus-visible,

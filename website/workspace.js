@@ -166,6 +166,7 @@ let activeLabel = "INBOX";
 let gmailSearchQuery = "";
 let messagesCache = [];
 let activeMessage = null;
+let lastCreatedMeetingDraft = null;
 
 function byId(id) {
   return document.getElementById(id);
@@ -373,6 +374,9 @@ async function handleGoogleSignOut() {
     activeMessage = null;
     linkedInquiryId = "";
     linkedBookingId = "";
+    lastCreatedMeetingDraft = null;
+    const postBanner = byId("cal-post-create-banner");
+    if (postBanner) postBanner.hidden = true;
     byId("cal-events-list")?.replaceChildren();
     byId("gmail-list")?.replaceChildren();
     byId("fu-list")?.replaceChildren();
@@ -763,6 +767,39 @@ async function handleEventSubmit(ev) {
       );
       const syncMsg = await syncCalendarEventToLead(created?.id);
       setBanner("cal-status", `Scheduled "${title}" on ${dateVal} at ${timeVal}.${syncMsg}`);
+
+      if (attendees.length) {
+        const meetUrl = created?.hangoutLink && /^https:\/\//.test(created.hangoutLink) ? created.hangoutLink : "";
+        const formatLine = meetUrl
+          ? `Google Meet (${meetUrl})`
+          : location || "Details to follow";
+        lastCreatedMeetingDraft = {
+          to: attendees.map((a) => a.email).join(", "),
+          subject: `Confirmed: ${title} (${dateVal} at ${timeVal})`,
+          body: [
+            "Hi,",
+            "",
+            `Your meeting "${title}" with Verve&Co is confirmed:`,
+            `- Date: ${dateVal}`,
+            `- Time: ${timeVal} (${durationMins} min, ${timeZone})`,
+            `- Format / Location: ${formatLine}`,
+            description ? `- Notes: ${description.slice(0, 300)}` : null,
+            "",
+            "If you need to adjust the time, simply reply to this email before the call.",
+            "",
+            "Warm regards,",
+            "Verve&Co · Nakuru, Kenya",
+          ]
+            .filter((line) => line !== null)
+            .join("\n"),
+        };
+        const banner = byId("cal-post-create-banner");
+        const text = byId("cal-post-create-text");
+        if (text) {
+          text.textContent = `Meeting booked for ${lastCreatedMeetingDraft.to}. Want to send a confirmation note from Gmail?`;
+        }
+        if (banner) banner.hidden = false;
+      }
     }
     resetEventForm();
     await loadCalendarEvents();
@@ -1058,9 +1095,16 @@ function renderMessageReader(msg) {
     }
   });
   actions.appendChild(trashBtn);
-  reader.appendChild(actions);
-
   const bodyText = extractPlainTextBody(msg.payload) || msg.snippet || "(Empty message body)";
+
+  if (isFounderAdmin && db) {
+    const convertBtn = el("button", "button button--ghost button--sm", "Convert to Lead");
+    convertBtn.type = "button";
+    convertBtn.addEventListener("click", () => handleConvertEmailToLead({ from, subject, bodyText }));
+    actions.appendChild(convertBtn);
+  }
+
+  reader.appendChild(actions);
   reader.appendChild(el("pre", "reader-body", bodyText));
 
   // Founder-only follow-up tracker form inside reader pane
@@ -1120,6 +1164,71 @@ function renderMessageReader(msg) {
     });
 
     reader.appendChild(fuForm);
+  }
+}
+
+function parseSenderForLead(fromHeader) {
+  const raw = String(fromHeader || "").trim();
+  const angle = raw.match(/<([^>]+)>/);
+  const emailCandidate = (angle ? angle[1] : raw).trim();
+  const validEmail = /^[A-Za-z0-9._%+\-@() ]{5,160}$/.test(emailCandidate) ? emailCandidate : "";
+  const rawName = raw.replace(/<[^>]*>/g, "").replace(/["']/g, "").trim();
+  const fallbackName = validEmail ? validEmail.split("@")[0].replace(/[._\-]+/g, " ").trim() : "Email inquiry";
+  const cleanName = (rawName || fallbackName || "Email inquiry").slice(0, 120);
+  const safeName = cleanName.length >= 2 ? cleanName : "Email inquiry";
+  return { name: safeName, emailOrPhone: validEmail };
+}
+
+async function handleConvertEmailToLead({ from, subject, bodyText }) {
+  if (!db || !isFounderAdmin) {
+    setBanner("gmail-status", "Only verified founders can save leads to the inbox.", "error");
+    return;
+  }
+  const { name, emailOrPhone } = parseSenderForLead(from);
+  if (!emailOrPhone) {
+    setBanner("gmail-status", "Could not extract a valid sender email address for this lead.", "error");
+    return;
+  }
+
+  const ok = await askConfirmation({
+    title: "Save this email as a Lead?",
+    message: `Add "${name}" (${emailOrPhone}) with subject "${subject}" to the Founder Lead Inbox?`,
+    confirmLabel: "Save as Lead",
+  });
+  if (!ok) return;
+
+  const rawDetails = `Subject: ${sanitizeHeaderValue(subject) || "(No subject)"}\n\n${String(bodyText || "").trim()}`;
+  const trimmedDetails = rawDetails.trim().slice(0, 2000);
+  const details = trimmedDetails.length >= 10 ? trimmedDetails : `${trimmedDetails} (email inquiry)`;
+
+  try {
+    const docRef = await addDoc(collection(db, "inquiries"), {
+      stage: "unsure",
+      name,
+      emailOrPhone,
+      business: "",
+      details,
+      source: "contact-form",
+      status: "new",
+      internalNotes: "",
+      followUpDate: "",
+      calendarEventId: "",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    const refCode = docRef.id.slice(0, 8).toUpperCase();
+    const statusNode = byId("gmail-status");
+    if (statusNode) {
+      statusNode.replaceChildren();
+      statusNode.appendChild(document.createTextNode(`Saved email as Lead (ref ${refCode}). `));
+      const inboxLink = el("a", "text-link", "Open Lead Inbox");
+      inboxLink.href = "contact.html#founder-inbox";
+      statusNode.appendChild(inboxLink);
+      statusNode.hidden = false;
+      statusNode.removeAttribute("data-tone");
+    }
+  } catch (err) {
+    setBanner("gmail-status", `Could not save lead: ${err.message}`, "error");
   }
 }
 
@@ -1364,6 +1473,23 @@ function initWorkspaceUI() {
   byId("cal-check-freebusy")?.addEventListener("click", handleCheckAvailability);
   byId("event-form")?.addEventListener("submit", handleEventSubmit);
   byId("event-cancel-edit")?.addEventListener("click", resetEventForm);
+  byId("cal-draft-confirm-btn")?.addEventListener("click", () => {
+    if (!lastCreatedMeetingDraft) return;
+    switchTab("gmail");
+    if (byId("compose-to")) byId("compose-to").value = lastCreatedMeetingDraft.to;
+    if (byId("compose-subject")) byId("compose-subject").value = lastCreatedMeetingDraft.subject;
+    if (byId("compose-body")) byId("compose-body").value = lastCreatedMeetingDraft.body;
+    if (byId("compose-thread-id")) byId("compose-thread-id").value = "";
+    if (byId("compose-in-reply-to")) byId("compose-in-reply-to").value = "";
+    byId("gmail-compose-details")?.setAttribute("open", "");
+    byId("compose-body")?.focus();
+    const banner = byId("cal-post-create-banner");
+    if (banner) banner.hidden = true;
+  });
+  byId("cal-post-create-dismiss")?.addEventListener("click", () => {
+    const banner = byId("cal-post-create-banner");
+    if (banner) banner.hidden = true;
+  });
 
   byId("gmail-label-select")?.addEventListener("change", (ev) => {
     activeLabel = ev.target.value;

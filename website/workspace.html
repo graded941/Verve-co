@@ -9,6 +9,11 @@
   <meta name="page-type" content="service">
   <meta name="theme-color" content="#090909">
   <link rel="icon" type="image/png" href="assets/brand/verve-logo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Verve&amp;Co">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -134,6 +139,13 @@
                 <button class="button button--ghost button--sm" type="button" id="cal-refresh-btn">Refresh</button>
               </div>
               <p class="ws-banner" id="cal-status" role="status" aria-live="polite" hidden></p>
+              <div class="cal-post-create" id="cal-post-create-banner" hidden>
+                <p id="cal-post-create-text"></p>
+                <div class="ws-item-actions">
+                  <button class="button button--gold button--sm" type="button" id="cal-draft-confirm-btn">Draft confirmation email</button>
+                  <button class="button button--ghost button--sm" type="button" id="cal-post-create-dismiss">Dismiss</button>
+                </div>
+              </div>
             </div>
 
             <div class="ws-cal-layout">
@@ -321,6 +333,8 @@
         <a href="process.html">Process</a>
         <a href="pricing.html">Packages</a>
         <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
       </nav>
     </div>
   </footer>

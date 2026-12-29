@@ -22,6 +22,7 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
@@ -417,9 +418,13 @@ function setupBookingSlotRequest() {
   });
 }
 
+function isPrimaryFounder(user) {
+  return Boolean(user && user.emailVerified && user.email === PRIMARY_FOUNDER_EMAIL);
+}
+
 async function checkIsAdmin(user, database) {
   if (!user || !user.emailVerified) return false;
-  if (user.email === PRIMARY_FOUNDER_EMAIL) return true;
+  if (isPrimaryFounder(user)) return true;
   try {
     const snap = await getDoc(doc(database, "admins", user.uid));
     return snap.exists() && snap.data()?.role === "admin";
@@ -754,6 +759,127 @@ async function loadFounderData() {
   }
 }
 
+async function loadAdmins() {
+  const adminsBlock = document.getElementById("admins-block");
+  const adminsList = document.getElementById("admins-list");
+  const adminStatus = document.getElementById("admin-status");
+  if (!adminsBlock || !adminsList) return;
+
+  if (!db || !isPrimaryFounder(activeUser)) {
+    adminsBlock.hidden = true;
+    adminsList.replaceChildren();
+    return;
+  }
+
+  adminsBlock.hidden = false;
+  adminsList.replaceChildren();
+  setStatus(adminStatus, "Loading founder allowlist…");
+
+  try {
+    const snap = await getDocs(query(collection(db, "admins"), limit(25)));
+    if (snap.empty) {
+      adminsList.appendChild(
+        createEl("p", "inbox-empty", "No additional founders added yet. Primary account always has access.")
+      );
+      setStatus(adminStatus, "Only the primary founder account currently has access.");
+      return;
+    }
+
+    for (const d of snap.docs) {
+      const data = d.data();
+      const row = createEl("article", "lead-card admin-row");
+      const info = createEl("div");
+      info.appendChild(createEl("h4", "lead-name", data.email || "Founder account"));
+      info.appendChild(createEl("p", "lead-meta", `UID: ${d.id} · Role: ${data.role || "admin"}`));
+
+      const removeBtn = createEl("button", "button button--ghost button--sm", "Remove");
+      removeBtn.type = "button";
+      let confirmRemove = false;
+      removeBtn.addEventListener("click", async () => {
+        if (!confirmRemove) {
+          confirmRemove = true;
+          removeBtn.textContent = "Confirm remove";
+          return;
+        }
+        removeBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, "admins", d.id));
+          row.remove();
+          setStatus(adminStatus, `Removed ${data.email || d.id} from founder access.`);
+          if (!adminsList.children.length) {
+            adminsList.appendChild(
+              createEl("p", "inbox-empty", "No additional founders added yet. Primary account always has access.")
+            );
+          }
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, `admins/${d.id}`);
+          setStatus(adminStatus, "Could not remove founder entry.", "error");
+          removeBtn.disabled = false;
+          removeBtn.textContent = "Remove";
+          confirmRemove = false;
+        }
+      });
+
+      row.append(info, removeBtn);
+      adminsList.appendChild(row);
+    }
+    setStatus(adminStatus, `${snap.size} additional ${snap.size === 1 ? "founder" : "founders"} authorized.`);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, "admins");
+    setStatus(adminStatus, "Could not load founder allowlist.", "error");
+  }
+}
+
+function setupAdminManager() {
+  const form = document.getElementById("admin-add-form");
+  const uidInput = document.getElementById("admin-uid-input");
+  const emailInput = document.getElementById("admin-email-input");
+  const addBtn = document.getElementById("admin-add-btn");
+  const adminStatus = document.getElementById("admin-status");
+  if (!form || !uidInput || !emailInput || !addBtn) return;
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (!db || !isPrimaryFounder(activeUser)) {
+      setStatus(adminStatus, "Only the primary founder can manage team access.", "error");
+      return;
+    }
+
+    const uid = uidInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+
+    if (!/^[a-zA-Z0-9_\-]{1,128}$/.test(uid)) {
+      setStatus(adminStatus, "Enter a valid Firebase Auth UID (letters, numbers, _ or -).", "error");
+      uidInput.focus();
+      return;
+    }
+    if (email.length < 5 || email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus(adminStatus, "Enter a valid verified Google email address.", "error");
+      emailInput.focus();
+      return;
+    }
+
+    addBtn.disabled = true;
+    addBtn.textContent = "Adding…";
+    try {
+      await setDoc(doc(db, "admins", uid), {
+        email,
+        role: "admin",
+        createdAt: serverTimestamp(),
+      });
+      form.reset();
+      setStatus(adminStatus, `Added ${email} to founder access.`);
+      await loadAdmins();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, `admins/${uid}`);
+      setStatus(adminStatus, "Could not add founder. Verify UID format and permissions.", "error");
+    } finally {
+      addBtn.disabled = false;
+      addBtn.textContent = "Add founder";
+    }
+  });
+}
+
 function setupFounderInbox() {
   const detailsEl = document.getElementById("founder-inbox");
   const signInBtn = document.getElementById("inbox-signin");
@@ -761,6 +887,8 @@ function setupFounderInbox() {
   const refreshBtn = document.getElementById("inbox-refresh");
   const workspaceLink = document.getElementById("inbox-workspace-link");
   const bookingsBlock = document.getElementById("bookings-block");
+  const adminsBlock = document.getElementById("admins-block");
+  const adminsList = document.getElementById("admins-list");
   const summaryEl = document.getElementById("inbox-followup-summary");
   const statusEl = document.getElementById("inbox-status");
   const listEl = document.getElementById("inbox-list");
@@ -774,6 +902,8 @@ function setupFounderInbox() {
       refreshBtn.hidden = true;
       if (workspaceLink) workspaceLink.hidden = true;
       if (bookingsBlock) bookingsBlock.hidden = true;
+      if (adminsBlock) adminsBlock.hidden = true;
+      if (adminsList) adminsList.replaceChildren();
       if (summaryEl) summaryEl.hidden = true;
       setStatus(statusEl, "Checking founder session…");
       return;
@@ -784,6 +914,8 @@ function setupFounderInbox() {
       refreshBtn.hidden = true;
       if (workspaceLink) workspaceLink.hidden = true;
       if (bookingsBlock) bookingsBlock.hidden = true;
+      if (adminsBlock) adminsBlock.hidden = true;
+      if (adminsList) adminsList.replaceChildren();
       if (summaryEl) summaryEl.hidden = true;
       listEl.replaceChildren();
       setStatus(statusEl, "Sign in with the verified founder Google account to view inquiries and open Workspace.");
@@ -795,6 +927,8 @@ function setupFounderInbox() {
       refreshBtn.hidden = true;
       if (workspaceLink) workspaceLink.hidden = true;
       if (bookingsBlock) bookingsBlock.hidden = true;
+      if (adminsBlock) adminsBlock.hidden = true;
+      if (adminsList) adminsList.replaceChildren();
       if (summaryEl) summaryEl.hidden = true;
       listEl.replaceChildren();
       setStatus(
@@ -807,6 +941,7 @@ function setupFounderInbox() {
     refreshBtn.hidden = false;
     if (workspaceLink) workspaceLink.hidden = false;
     loadFounderData();
+    loadAdmins();
   };
 
   let authSubscribed = false;
@@ -862,9 +997,11 @@ function setupFounderInbox() {
 
   refreshBtn.addEventListener("click", () => {
     loadFounderData();
+    loadAdmins();
   });
 }
 
 setupDirectSubmission();
 setupBookingSlotRequest();
+setupAdminManager();
 setupFounderInbox();

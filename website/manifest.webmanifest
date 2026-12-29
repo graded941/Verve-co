@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "Verve&Co — Nakuru Creative & Digital Agency",
+  "short_name": "Verve&Co",
+  "description": "Brand, social content, responsive websites, and scoped custom software for businesses in Nakuru, Kenya.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#090909",
+  "background_color": "#090909",
+  "lang": "en-KE",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/brand/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

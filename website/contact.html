@@ -25,6 +25,12 @@
   <meta name="twitter:image" content="assets/brand/verve-share.jpg">
   <meta name="twitter:image:alt" content="Verve&amp;Co amber and warm-white radial mark on a matte black background">
   <link rel="icon" type="image/png" href="assets/brand/verve-logo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Verve&amp;Co">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -85,13 +91,9 @@
             <strong>Direct email</strong>
             <p><a class="contact-email-link" href="mailto:verve.n.co.ke@gmail.com?subject=Verve%26Co%20project%20inquiry">verve.n.co.ke@gmail.com</a></p>
             <p class="owner-note">No account or online checkout needed. Rates and terms are confirmed in writing before booking. Need a live call? <a class="contact-email-link" href="#book-call">Request a 30-minute call slot</a>.</p>
-            <details class="owner-details">
-              <summary>Remaining pre-launch items</summary>
-              <ol class="owner-steps">
-                <li>Confirm the public domain, then add <code>&lt;link rel="canonical"&gt;</code> tags and absolute <code>https://</code> <code>og:image</code> / <code>twitter:image</code> URLs.</li>
-                <li>Confirm final published package rates, deliverables, availability, and payment terms.</li>
-              </ol>
-            </details>
+            <!-- OWNER ACTION BEFORE LAUNCH:
+                 1. Confirm the public domain, then add <link rel="canonical"> tags and absolute https:// og:image/twitter:image URLs.
+                 2. Confirm final published package rates, deliverables, availability, and payment terms. -->
           </div>
 
           <ul class="checklist" aria-label="Helpful non-sensitive details to include">
@@ -168,6 +170,7 @@
             </div>
             <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
             <p class="inquiry-receipt" id="inquiry-receipt" role="status" aria-live="polite" hidden></p>
+            <p class="form-privacy-note">By submitting directly, you agree we may use these details to reply about your project. Please avoid sending sensitive records. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
 
             <label class="brief-preview-label" for="brief-output">Preview of email draft</label>
             <textarea class="brief-output" id="brief-output" rows="5" readonly aria-label="Generated email draft preview"></textarea>
@@ -231,6 +234,7 @@
             </div>
             <p class="brief-status" id="book-status" role="status" aria-live="polite"></p>
             <p class="inquiry-receipt" id="book-receipt" role="status" aria-live="polite" hidden></p>
+            <p class="form-privacy-note">Slot requests are used only to confirm your call time. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
           </form>
         </div>
       </div>
@@ -260,6 +264,27 @@
               <h4 class="inbox-subhead">Requested call slots</h4>
               <div class="inbox-list" id="inbox-bookings-list"></div>
             </div>
+            <div class="inbox-section-block" id="admins-block" hidden>
+              <h4 class="inbox-subhead">Founder team access</h4>
+              <p class="admin-help">Primary founder only. Add a co-founder by pasting their Firebase Auth UID (from Firebase Console → Authentication → Users) and verified Google email address.</p>
+              <form class="admin-add-form" id="admin-add-form" novalidate>
+                <div class="brief-row-two">
+                  <div class="brief-field">
+                    <label for="admin-uid-input">Firebase Auth UID</label>
+                    <input id="admin-uid-input" name="uid" type="text" maxlength="128" placeholder="Letters, numbers, _ or -" required>
+                  </div>
+                  <div class="brief-field">
+                    <label for="admin-email-input">Verified Google email</label>
+                    <input id="admin-email-input" name="email" type="email" maxlength="160" placeholder="cofounder@gmail.com" required>
+                  </div>
+                </div>
+                <div class="admin-add-actions">
+                  <button class="button button--gold button--sm" type="submit" id="admin-add-btn">Add founder</button>
+                  <p class="inbox-status" id="admin-status" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+              <div class="inbox-list" id="admins-list"></div>
+            </div>
           </div>
         </details>
       </div>
@@ -279,11 +304,15 @@
         <a href="process.html">Process</a>
         <a href="pricing.html">Packages</a>
         <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button class="footer-install-btn" id="pwa-install-btn" type="button" hidden>Install app</button>
       </nav>
     </div>
   </footer>
 
   <script src="script.js" defer></script>
+  <script src="pwa.js" defer></script>
   <script type="module" src="firebase-contact.js"></script>
 </body>
 </html>

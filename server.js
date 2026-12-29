@@ -12,6 +12,21 @@ const host = "0.0.0.0";
 const app = express();
 app.disable("x-powered-by");
 
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  next();
+});
+
+app.use((req, res, next) => {
+  if (/\.md$/i.test(req.path)) {
+    return res.status(404).type("text/plain").send("Not found");
+  }
+  return next();
+});
+
 const firebaseConfigPath = path.join(__dirname, "firebase-applet-config.json");
 app.get("/firebase-applet-config.json", (_req, res) => {
   if (!fs.existsSync(firebaseConfigPath)) {
@@ -25,6 +40,11 @@ app.use(
     dotfiles: "deny",
     index: "index.html",
     extensions: ["html"],
+    setHeaders(res, filePath) {
+      if (filePath.endsWith(".webmanifest")) {
+        res.type("application/manifest+json");
+      }
+    },
   })
 );
 

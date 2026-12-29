@@ -3,3 +3,8 @@
 # Sitemap: https://YOUR-DOMAIN/sitemap.xml
 User-agent: *
 Allow: /
+Disallow: /workspace
+Disallow: /workspace.html
+Disallow: /workspace.js
+Disallow: /firebase-applet-config.json
+Disallow: /firebase-contact.js
